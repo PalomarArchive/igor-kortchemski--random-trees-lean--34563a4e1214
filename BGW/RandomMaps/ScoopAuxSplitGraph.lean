@@ -32,7 +32,7 @@ variable {m : ℕ} (R : RawBoundaryMap m)
 
 /-- The simplified boundary `∂T`, equal to simplified Scoop(T): exterior vertices joined by an
 external dart. Loops and multiplicities are removed. -/
-def scoopGraph : SimpleGraph R.ExteriorVertex :=
+@[expose] def scoopGraph : SimpleGraph R.ExteriorVertex :=
   SimpleGraph.fromRel fun x y => ∃ d : R.ExternalDart,
     orbit R.rotation.vertex d.1 = x.1 ∧ orbit R.rotation.vertex (R.rotation.edge d.1) = y.1
 

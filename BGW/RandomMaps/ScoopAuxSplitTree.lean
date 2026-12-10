@@ -34,12 +34,12 @@ namespace RawBoundaryMap
 variable {m : ℕ} (R : RawBoundaryMap m)
 
 /-- Contour labels: even positions are exterior corners, odd positions components. -/
-private def contourLabel (j : ℕ) : OrbitClass R.rotation.vertex ⊕ R.Component :=
+@[expose] def contourLabel (j : ℕ) : OrbitClass R.rotation.vertex ⊕ R.Component :=
   if j % 2 = 0 then Sum.inl (orbit R.rotation.vertex (R.externalWalk (j / 2)).1)
   else Sum.inr (R.walkComponent (j / 2))
 
 /-- The closed contour without its final return to the root. -/
-private def scoopContour : List (OrbitClass R.rotation.vertex ⊕ R.Component) :=
+@[expose] def scoopContour : List (OrbitClass R.rotation.vertex ⊕ R.Component) :=
   (List.range (2 * R.perimeter)).map R.contourLabel
 
 private theorem incidence_walk_support {v : R.IncidenceVertex}
@@ -63,7 +63,7 @@ private theorem incidence_walk_support {v : R.IncidenceVertex}
 open scoped Classical in
 /-- Depth-first outdegrees read from a closed contour: at a first occurrence, the root has as
 many children as occurrences and any other vertex one fewer. -/
-private def contourDegrees {β : Type*} (l : List β) : List ℕ :=
+@[expose] def contourDegrees {β : Type*} (l : List β) : List ℕ :=
   l.zipIdx.filterMap fun x =>
     if x.1 ∈ l.take x.2 then none else some (l.count x.1 - if x.2 = 0 then 0 else 1)
 
@@ -164,7 +164,7 @@ black (odd-depth) vertices are components, rooted at the corner at the target of
 Its contour is the external walk, so the root-edge component is the first child of the root.
 The decoder's `getD PlaneTree.leaf` fallback is unreachable: `size_scoopTree` and
 `perimeter_pos` rule it out. -/
-def scoopTree : PlaneTree :=
+@[expose] def scoopTree : PlaneTree :=
   (PlaneTree.ofDegrees? (contourDegrees R.scoopContour)).getD PlaneTree.leaf
 
 private theorem contourDegrees_map_injective {β γ : Type*} (e : β → γ)
@@ -320,7 +320,8 @@ private def whiteToExterior (w : WhiteVertex R.scoopTree) : R.ExteriorVertex :=
       (R.externalWalk ((PlaneTree.vertexContour R.scoopTree).idxOf w.1.1 / 2)).1,
     ⟨_, (R.externalWalk _).2, rfl⟩⟩
 
-private def blackToComponent (b : BlackVertex R.scoopTree) : R.Component :=
+/-- The component of a black vertex of the scoop tree, read at its first contour visit. -/
+@[expose] def blackToComponent (b : BlackVertex R.scoopTree) : R.Component :=
   R.walkComponent ((PlaneTree.vertexContour R.scoopTree).idxOf b.1.1 / 2)
 
 private theorem exists_scoopTreeLabel :
@@ -503,7 +504,8 @@ private theorem whiteToExterior_bijective : Function.Bijective R.whiteToExterior
     obtain ⟨w, _, hw⟩ := R.scoopTreeContour_even_aux i
     exact ⟨w, hw.trans hi⟩
 
-private theorem blackToComponent_bijective : Function.Bijective R.blackToComponent := by
+/-- Black vertices of the scoop tree correspond bijectively to the components. -/
+theorem blackToComponent_bijective : Function.Bijective R.blackToComponent := by
   constructor
   · intro b b' hb
     have he := (R.scoopTreeLabel_black b).trans
@@ -520,7 +522,7 @@ def exteriorEquiv : WhiteVertex R.scoopTree ≃ R.ExteriorVertex :=
   Equiv.ofBijective _ R.whiteToExterior_bijective
 
 /-- Black vertices of the tree are the components, read at their first contour visit. -/
-def componentEquiv : BlackVertex R.scoopTree ≃ R.Component :=
+@[expose] def componentEquiv : BlackVertex R.scoopTree ≃ R.Component :=
   Equiv.ofBijective _ R.blackToComponent_bijective
 
 /-- Even contour positions identify the origins of the external-walk darts. -/

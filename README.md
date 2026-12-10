@@ -12,7 +12,7 @@ and alternating two-type trees.
 The repository check audits the proofs for `propext`, `Classical.choice` and `Quot.sound`
 and checks the sources for unfinished proofs.
 
-This is version `1.0.1`, a documentation fix of `1.0.0`, the first release with a stable interface: see
+This is version `1.1.0`, a minor release of the stable interface introduced in `1.0.0`: see
 [Maintenance and releases](#maintenance-and-releases) for what is supported and how it changes.
 
 The [classical-theory coverage index](CLASSICAL_THEORY_COVERAGE.md) maps C1–C39 to
@@ -111,16 +111,16 @@ These are module entry points of one package. Compiled consumer examples are in
 ## Getting the library
 
 The public repository is [random-trees-lean](https://github.com/igor-kortchemski/random-trees-lean).
-Version `1.0.1` (2026-12-03) contains the stable scaling-limit library and later developments
+Version `1.1.0` (2026-12-10) contains the stable scaling-limit library and later developments
 in bridge convergence, tree growth and cutting, branching random walks, and random planar
-structures. It comes from development revision `b24c6fd87da74300024b13586403c7e0d02e7fc2` (checkpoint 159). Its Lean
+structures. It comes from development revision `f490f6f0490c3d7852bbaa5ca37767346024fbf8`. Its Lean
 code is that revision's; comments and documentation were edited for readers.
 The [changelog](CHANGELOG.md) lists the changes of each release.
 
-Install [Elan](https://github.com/leanprover/elan), then clone and build release `v1.0.1`:
+Install [Elan](https://github.com/leanprover/elan), then clone and build release `v1.1.0`:
 
 ```sh
-git clone --branch v1.0.1 https://github.com/igor-kortchemski/random-trees-lean.git
+git clone --branch v1.1.0 https://github.com/igor-kortchemski/random-trees-lean.git
 cd random-trees-lean
 lake exe cache get
 lake build
@@ -142,7 +142,7 @@ path = "../random-trees-lean"
 [[require]]
 name = "bgw"
 git = "https://github.com/igor-kortchemski/random-trees-lean.git"
-rev = "v1.0.1"
+rev = "v1.1.0"
 ```
 
 With either form, Lake resolves Mathlib at this library's pinned revision. The two vendored extractions are
@@ -486,15 +486,25 @@ same Lean and Mathlib versions as the library.
   [GitHub issues](https://github.com/igor-kortchemski/random-trees-lean/issues).
 - **Citation:** Cite the library using [CITATION.cff](CITATION.cff) and include the commit or
   release you used.
-- **Versions:** releases are tagged commits; this is `1.0.1`. See [CHANGELOG.md](CHANGELOG.md) for
+- **Versions:** releases are tagged commits; this is `1.1.0`. See [CHANGELOG.md](CHANGELOG.md) for
   the changes of each release.
 - **Pins:** Lean and Mathlib are pinned exactly. An upgrade is its own commit that changes
   `lean-toolchain`, `lakefile.toml` and `lake-manifest.json` together and reruns the check.
 - **Compatibility:** the supported interface is the declarations exposed by the documented
-  modules; modules whose name contains `Aux` are internal and may change in any release. From
-  `1.0.0` on, a supported declaration that is renamed or removed keeps a deprecated alias for at
-  least one minor release, and the changelog lists it with its new name. Lean and Mathlib
-  upgrades come in minor releases.
+  modules. From `1.1.0` on, it also contains the 34 formerly private declarations and the 50
+  `@[expose]` definitions of `BGW.RandomMaps` listed in the [changelog](CHANGELOG.md) (the 34
+  are mapped in
+  [`docs/renames/2026-12-10-public-map-api.tsv`](docs/renames/2026-12-10-public-map-api.tsv)),
+  although they are declared in `Aux` modules. Modules whose name contains `Aux` stay internal
+  and may change in any release: import these declarations through the documented modules
+  `BGW.RandomMaps.Scoop`, `BGW.RandomMaps.ScoopLaw` and
+  `BGW.RandomMaps.ScoopBoltzmannTriangulation`. The guarantee is on names: from `1.0.0` on, a
+  supported declaration that is renamed or removed keeps a deprecated alias for at least one
+  minor release, and the changelog lists it with its new name. It does not freeze the bodies of
+  exposed definitions, which a later release may change; a Comparator Challenge that restates
+  them pins an exact release. Compiler-generated names, such as
+  `ExposureBoundaryMap.perimeter.match_1` or `rawScoopGH._proof_1`, are not covered. Lean and
+  Mathlib upgrades come in minor releases.
 
 ## Contributing
 

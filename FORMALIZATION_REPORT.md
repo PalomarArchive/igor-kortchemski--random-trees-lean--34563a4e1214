@@ -1,16 +1,22 @@
-# Formalization report — Random Trees 1.0.1
+# Formalization report — Random Trees 1.1.0
 
-Release date **2026-12-03**. Development revision `b24c6fd87da74300024b13586403c7e0d02e7fc2`, accepted checkpoint
-**159**.
+Release date **2026-12-10**. Development revision `f490f6f0490c3d7852bbaa5ca37767346024fbf8`.
 
-This exact release tree was checked on Linux on 2026-12-03 with `python3 scripts/check.py`
-(Lean 4.35.0 and the pinned Mathlib). The checker passed: the import-graph check, the build
-of the library and both vendored libraries (2,776 modules), the 11 test suppliers
-and 343 consumers with warnings as errors, `docBlame` (0 errors in 43,576 declarations), and
-an audit of 71,641 public, private and generated constants, which use only the standard
-axioms `propext`, `Classical.choice` and `Quot.sound`. A separate Lake project importing
-`BGW` from this tree also built. To reproduce, run `python3 scripts/check.py` on a checkout
-with the pinned Lean and Mathlib versions.
+The development revision of this release was checked on Linux on 2026-12-10 with
+`python3 scripts/check.py` (Lean 4.35.0 and the pinned Mathlib). The checker passed: the
+import-graph check, the build of the library and both vendored libraries (2,776 modules), the
+11 test suppliers and 343 consumers with warnings as errors, `docBlame` (0 errors in 43,575
+declarations), and an audit of 71,641 public, private and generated constants, which use only
+the standard axioms `propext`, `Classical.choice` and `Quot.sound`. This release
+tree has the same Lean sources, tests, vendored libraries, Lake configuration and
+`scripts/check.py` as that revision (compared file by file). To reproduce, run
+`python3 scripts/check.py` on a checkout with the pinned Lean and Mathlib versions.
+
+Version `1.1.0` changes no proof and no statement of a `1.0.1` public declaration: it makes
+declarations of `BGW.RandomMaps` public and exposes definitions (see the
+[changelog](CHANGELOG.md)). The library's freeze records
+of the affected statements were compared before and after; the differences are listed in
+[docs/renames/2026-12-10-certificate.md](docs/renames/2026-12-10-certificate.md).
 
 ## Source correspondence and scope
 

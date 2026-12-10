@@ -56,10 +56,10 @@ proofs. -/
 /-! ## Critical constants and filling coefficients -/
 
 /-- The constant `γ = sqrt 3 - 1`. -/
-def criticalExposureGamma : ℝ≥0 := Real.toNNReal (Real.sqrt 3 - 1)
+@[expose] def criticalExposureGamma : ℝ≥0 := Real.toNNReal (Real.sqrt 3 - 1)
 
 /-- The white geometric parameter `ξ = γ / (γ + 2a)`. At `a = 0`, `ξ = 1`. -/
-def criticalExposureXi (a : ℝ≥0) : ℝ≥0 :=
+@[expose] def criticalExposureXi (a : ℝ≥0) : ℝ≥0 :=
   criticalExposureGamma / (criticalExposureGamma + 2 * a)
 
 /-- The black-offspring normalizer `Z_• = γ r_c / 2`. -/
@@ -67,7 +67,7 @@ def criticalBlackNormalizer : ℝ≥0 :=
   criticalExposureGamma * criticalExposureRadius / 2
 
 /-- The common per-vertex factor `r_c (2a + γ) / 2`. -/
-def criticalExposureTreeFactor (a : ℝ≥0) : ℝ≥0 :=
+@[expose] def criticalExposureTreeFactor (a : ℝ≥0) : ℝ≥0 :=
   criticalExposureRadius * (2 * a + criticalExposureGamma) / 2
 /-- The coefficient `q_p = 12^(-p) W_p(r_c)`. The finiteness theorem fences
 `ENNReal.toNNReal`. -/
@@ -83,7 +83,7 @@ def criticalBlackOffspring (k : ℕ) : ℝ≥0 :=
   criticalBlackNormalizer⁻¹ * criticalQ (k + 1)
 /-- The two-type weight system, white at even depth and black at odd depth. It is a probability
 weight system on the positive parameter domain, not at `a = 0`. -/
-def exposureTwoTypeWeights (a : ℝ≥0) :
+@[expose] def exposureTwoTypeWeights (a : ℝ≥0) :
     BGW.Multitype.TwoType.VertexType → ℕ → ℝ≥0 :=
   BGW.Multitype.TwoType.geometricWeights
     (1 - criticalExposureXi a) (criticalExposureXi a) criticalBlackOffspring
@@ -286,18 +286,18 @@ a map is a triangulation. -/
 abbrev ExposureBoundaryMap : Type := OptionalBoundaryMap
 namespace ExposureBoundaryMap
 /-- Perimeter, with the distinguished vertex assigned zero. -/
-def perimeter : ExposureBoundaryMap → ℕ
+@[expose] def perimeter : ExposureBoundaryMap → ℕ
   | none => 0
   | some M => M.2.perimeter
 /-- The component tree, with the distinguished white singleton for `none`. -/
-def scoopTree : ExposureBoundaryMap → PlaneTree
+@[expose] def scoopTree : ExposureBoundaryMap → PlaneTree
   | none => PlaneTree.leaf
   | some M => M.2.scoopSplit.1.1
 /-- Exposed vertices are precisely the white vertices of the scoop tree. -/
-def exposedVertexCount (M : ExposureBoundaryMap) : ℕ :=
+@[expose] def exposedVertexCount (M : ExposureBoundaryMap) : ℕ :=
   Nat.card (WhiteVertex M.scoopTree)
 /-- Total vertices: exposed plus inner vertices; the singleton has one. -/
-def totalVertexCount : ExposureBoundaryMap → ℕ
+@[expose] def totalVertexCount : ExposureBoundaryMap → ℕ
   | none => 1
   | some M => M.2.innerVertexCount + exposedVertexCount (some M)
 /-- The white-vertex count equals the exterior-vertex count on a quotient representative. -/
@@ -328,7 +328,7 @@ end ExposureBoundaryMap
 open scoped Classical in
 /-- The critical exposure-Boltzmann atom, using total vertices and vanishing on
 nontriangulations. -/
-def criticalExposureWeight (a : ℝ≥0) : ExposureBoundaryMap → ℝ≥0
+@[expose] def criticalExposureWeight (a : ℝ≥0) : ExposureBoundaryMap → ℝ≥0
   | none => a * criticalExposureRadius
   | some M =>
       if M.2.IsTriangulation then
@@ -404,7 +404,7 @@ open scoped ExposureDiscrete
 theorem exposureMeasurableSpace_eq_top :
     exposureDiscreteMeasurableSpace = (⊤ : MeasurableSpace ExposureBoundaryMap) := rfl
 /-- Counting measure weighted by `criticalExposureWeight`. -/
-def criticalExposureMeasure (a : ℝ≥0) : Measure ExposureBoundaryMap :=
+@[expose] def criticalExposureMeasure (a : ℝ≥0) : Measure ExposureBoundaryMap :=
   Measure.sum fun M : ExposureBoundaryMap =>
     (criticalExposureWeight a M : ℝ≥0∞) • Measure.dirac M
 /-- Atomic mass under the exposure-Boltzmann measure. -/
@@ -416,7 +416,7 @@ def criticalExposureMeasure (a : ℝ≥0) : Measure ExposureBoundaryMap :=
   rw [tsum_eq_single M (fun N hN => by simp [hN])]
   simp
 /-- Mass of the fibre of the component-tree projection. -/
-def exposureTreeFibreMass (a : ℝ≥0) (t : PlaneTree) : ℝ≥0∞ :=
+@[expose] def exposureTreeFibreMass (a : ℝ≥0) (t : PlaneTree) : ℝ≥0∞ :=
   criticalExposureMeasure a {M | ExposureBoundaryMap.scoopTree M = t}
 /-- The `gwQ` tree weight with its unconditioned common factor. -/
 def exposureTreeWeight (a : ℝ≥0) (t : PlaneTree) : ℝ≥0 :=
@@ -596,7 +596,7 @@ private theorem criticalExposureMeasure_zero : criticalExposureMeasure 0 = 0 := 
   ext S hS
   simp [criticalExposureMeasure, criticalExposureWeight_zero]
 /-- Exposure mass of a rooted two-type size-cell representative. -/
-def exposureCellMass (a : ℝ≥0) (n : ℕ) (t : SizeCell .even n) : ℝ≥0∞ :=
+@[expose] def exposureCellMass (a : ℝ≥0) (n : ℕ) (t : SizeCell .even n) : ℝ≥0∞ :=
   exposureTreeFibreMass a t.1.tree
 /-- The cell masses are the unconditioned tree weights. The source hypothesis `0 < a` is kept but
 unused. -/

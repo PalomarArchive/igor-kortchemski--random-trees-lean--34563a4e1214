@@ -1,5 +1,105 @@
 # Changelog
 
+## 1.1.0 — 2026-12-10
+
+Development-Revision: `f490f6f0490c3d7852bbaa5ca37767346024fbf8`
+
+Minor release. The boundary-map carrier of `BGW.RandomMaps` (`BoundaryMap`, its quotient
+observables, the scoop decomposition, the scoop GH class and the exposure carrier) becomes
+supported interface: 34 private declarations are now public and 50 definitions are exposed
+(`@[expose]`). The purpose is that statements about these objects, such as those of a
+Comparator Challenge, can be restated and checked without any private or unexposed declaration
+of the library. No public declaration of `1.0.1` is renamed or removed, and none changes its
+type. The Lean and Mathlib pins are those of `1.0.1`.
+
+### Formerly private declarations
+
+These 34 declarations were `private` and are now public. Names are relative to `BGW.RandomMaps`.
+[`docs/renames/2026-12-10-public-map-api.tsv`](docs/renames/2026-12-10-public-map-api.tsv) maps
+each old private constant to the new one, together with nine compiler-generated auxiliaries
+(see below).
+
+| `1.0.1` (private) | `1.1.0` (public) |
+| --- | --- |
+| `boundaryMapSetoid`, `rawBoundaryMapIso_equivalence` | same names |
+| `RawBoundaryMap.prevExternal`, `nextExternal`, `scoopFaceFun`, `scoopFaceInvFun` | same names |
+| `RawBoundaryMap.isExternal_externalWalk`, `scoopFace_leftInverse`, `scoopFace_rightInverse` | same names |
+| `RawBoundaryMap.fillingEquiv`, `fillingEdgePerm`, `fillingVertexPerm`, `rawFilling` | same names |
+| `RawBoundaryMap.inFilling_edge_iff`, `inFilling_scoopVertexPerm_iff`, `natCard_fillingDart`, `fillingEdgePerm_involutive`, `fillingEdgePerm_fixedPointFree`, `fillingRotation_connected`, `fillingRotation_genus_zero`, `inFilling_edge_firstDart` | same names |
+| `BoundaryMap.perimeter_iso`, `isSimpleBoundary_iso`, `innerVertexCount_iso`, `isTriangulation_iso` | `RawBoundaryMap.perimeter_eq_of_iso`, `isSimpleBoundary_eq_of_iso`, `innerVertexCount_eq_of_iso`, `isTriangulation_eq_of_iso` |
+| `scoopSplit_iso` | `RawBoundaryMap.scoopSplit_eq_of_iso` |
+| `RawBoundaryMap.contourLabel`, `scoopContour`, `contourDegrees`, `blackToComponent`, `blackToComponent_bijective` | same names |
+| `RawBoundaryMap.exteriorMetricSpace` (an `abbrev`), `RawBoundaryMap.exteriorRoot`, `rawScoopGH_eq_of_iso` | same names |
+
+The five renamed lemmas state that an observable takes the same value on rooted-isomorphic raw
+maps. They now live in the `RawBoundaryMap` namespace, like the existing
+`RawBoundaryMap.scoopTree_eq_of_iso`, and take the first map explicitly (it was implicit).
+Since they were private, no deprecated aliases are owed. `RawBoundaryMap.exteriorRoot` is used
+only in a proof inside the body of `rawScoopGH`; it had to become public with that body, and
+stays unexposed.
+
+### Exposed definitions
+
+These 50 definitions are now `@[expose]`, so that importing modules see their bodies. Their
+types are unchanged. Thirteen of them are formerly private definitions from the table above.
+
+- `orbit`, `RotationConnected`.
+- `RawBoundaryMapIso`, `boundaryMapSetoid`, `BoundaryMap`, `BoundaryMap.ofRaw`,
+  `BoundaryMap.elim`; the quotient observables `BoundaryMap.perimeter`, `IsSimpleBoundary`,
+  `innerVertexCount`, `IsTriangulation` and `BoundaryMap.scoopSplit`.
+- `RawBoundaryMap.externalWalk`, `prevExternal`, `nextExternal`, `scoopFaceFun`,
+  `scoopFaceInvFun`, `scoopFacePerm`, `scoopVertexPerm`, `scoopPerm`, `firstDart`.
+- `RawBoundaryMap.InFilling`, `fillingEdges`, `fillingEquiv`, `fillingEdgePerm`,
+  `fillingVertexPerm`, `rawFilling`, `filling`, `RawBoundaryMap.scoopSplit`.
+- `RawBoundaryMap.contourLabel`, `scoopContour`, `contourDegrees`, `scoopTree`,
+  `blackToComponent`, `componentEquiv`, `scoopGraph`.
+- `rawScoopGH`, `boundaryScoopGH`.
+- `ExposureBoundaryMap.perimeter`, `scoopTree`, `exposedVertexCount`, `totalVertexCount`.
+- `criticalExposureGamma`, `criticalExposureXi`, `criticalExposureTreeFactor`,
+  `exposureTwoTypeWeights`, `criticalExposureWeight`, `criticalExposureMeasure`,
+  `exposureTreeFibreMass`, `exposureCellMass`. These eight are not needed to state the
+  boundary-map results; they are exposed so that downstream proofs can unfold them with an
+  ordinary import.
+
+### What is supported
+
+- **Names.** From `1.1.0` on, the supported interface contains these 71 declarations (the 34
+  formerly private ones and the 50 exposed definitions; 13 are in both lists), although they
+  are declared in `Aux` modules. A supported name that is renamed or removed keeps a deprecated
+  alias for at least one minor release.
+- **Imports.** The module paths of `Aux` modules stay internal. Import these declarations
+  through the documented modules: `BGW.RandomMaps.Scoop` (boundary maps, splitting, fillings,
+  the scoop tree and graph, `orbit`, `RotationConnected`), `BGW.RandomMaps.ScoopLaw`
+  (`rawScoopGH`, `boundaryScoopGH` and their helpers) and
+  `BGW.RandomMaps.ScoopBoltzmannTriangulation` (the exposure carrier and measure).
+- **Bodies.** The guarantee does not freeze the bodies of exposed definitions: a later minor
+  release may change them. A Comparator Challenge that restates them should pin this exact
+  release (`v1.1.0`).
+- **Generated names are not covered.** Exposing a definition also made the auxiliaries that
+  Lean generated for it public: `ExposureBoundaryMap.perimeter.match_1`,
+  `RawBoundaryMap.scoopSplit._proof_1`, `RawBoundaryMap.fillingEquiv._proof_1`,
+  `RawBoundaryMap.contourDegrees._proof_1`, `rawScoopGH._proof_1`, `rawScoopGH._proof_2`,
+  `criticalExposureGamma._proof_1`, `criticalExposureXi._proof_1` and
+  `criticalExposureMeasure._proof_1` (all nine were private before). The exposed body of
+  `criticalExposureWeight` also uses a new auxiliary, `criticalExposureWeight._proof_1`, for the
+  numeral `12`: in `1.0.1` it reused the private `criticalQ._proof_1`, a proof of the same
+  proposition (`Nat.AtLeastTwo (11 + 1)`). These names depend on the source text and may change
+  with any edit.
+- **Declaration order in a Challenge.** `ExposureBoundaryMap.scoopTree`,
+  `ExposureBoundaryMap.totalVertexCount` and `criticalExposureWeight` use the matcher
+  `ExposureBoundaryMap.perimeter.match_1` generated with `ExposureBoundaryMap.perimeter`. A
+  Challenge that restates them must declare `ExposureBoundaryMap.perimeter` first, so that the
+  same matcher exists.
+
+### Checks
+
+The development revision passed `python3 scripts/check.py` (Lean 4.35.0 and the pinned
+Mathlib): the build of the library and both vendored libraries, the 11 test suppliers and 343
+consumers with warnings as errors, `docBlame` and the axiom audit. The library's freeze records
+were compared before and after the change: 410 of the 416 are unchanged apart from the version,
+and the differences in the other six are explained entry by entry in
+[`docs/renames/2026-12-10-certificate.md`](docs/renames/2026-12-10-certificate.md).
+
 ## 1.0.1 — 2026-12-03
 
 Development-Revision: `b24c6fd87da74300024b13586403c7e0d02e7fc2`  

@@ -328,7 +328,7 @@ abbrev OrbitClass {D : Type*} (f : Equiv.Perm D) :=
   Quotient (Equiv.Perm.SameCycle.setoid f)
 
 /-- The orbit containing a chosen dart. -/
-def orbit {D : Type*} (f : Equiv.Perm D) (d : D) : OrbitClass f := Quotient.mk _ d
+@[expose] def orbit {D : Type*} (f : Equiv.Perm D) (d : D) : OrbitClass f := Quotient.mk _ d
 
 private theorem orbitMap_sameCycle {D E : Type*} {f : Equiv.Perm D} {g : Equiv.Perm E}
     (e : D ≃ E) (h : ∀ d, e (f d) = g (e d)) {a b : D}
@@ -353,7 +353,7 @@ private def orbitMap {D E : Type*} {f : Equiv.Perm D} {g : Equiv.Perm E}
   Quotient.map (fun d => e d) (fun _ _ hab => orbitMap_sameCycle e h hab)
 
 /-- Reachability by a finite word in `α`, `σ`, and their inverses. -/
-def RotationConnected {D : Type*} (α σ : Equiv.Perm D) : Prop :=
+@[expose] def RotationConnected {D : Type*} (α σ : Equiv.Perm D) : Prop :=
   ∀ d e : D, ∃ gs : List (Equiv.Perm D),
     (∀ g ∈ gs, g = α ∨ g = α.symm ∨ g = σ ∨ g = σ.symm) ∧
       (gs.foldl (fun x g => g x) d = e)

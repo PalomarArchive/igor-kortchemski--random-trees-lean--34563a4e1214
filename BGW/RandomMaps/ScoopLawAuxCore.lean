@@ -31,23 +31,23 @@ local instance optionalBoundaryMapMeasurableSpaceCore : MeasurableSpace Optional
 /-! ## §C. Metric codomain and the contracted JS identification -/
 
 /-- The graph metric on exterior vertices of a raw map. -/
-private abbrev RawBoundaryMap.exteriorMetricSpace {m : ℕ} (R : RawBoundaryMap m) :
+abbrev RawBoundaryMap.exteriorMetricSpace {m : ℕ} (R : RawBoundaryMap m) :
     MetricSpace R.ExteriorVertex :=
   R.scoopGraph_connected.metricSpace
 
 /-- An exterior root supplied by the first external dart. -/
-private def RawBoundaryMap.exteriorRoot {m : ℕ} (R : RawBoundaryMap m) : R.ExteriorVertex :=
+def RawBoundaryMap.exteriorRoot {m : ℕ} (R : RawBoundaryMap m) : R.ExteriorVertex :=
   ⟨orbit R.rotation.vertex (R.externalWalk 0).1,
     ⟨(R.externalWalk 0).1, (R.externalWalk 0).2, rfl⟩⟩
 
 /-- The GH class of a raw map's simplified external metric space. -/
-def rawScoopGH {m : ℕ} (R : RawBoundaryMap m) : GHSpace :=
+@[expose] def rawScoopGH {m : ℕ} (R : RawBoundaryMap m) : GHSpace :=
   letI : MetricSpace R.ExteriorVertex := R.exteriorMetricSpace
   letI : Nonempty R.ExteriorVertex := ⟨R.exteriorRoot⟩
   toGHSpace R.ExteriorVertex
 
 /-- Rooted-isomorphic raw maps have the same external GH class. -/
-private theorem rawScoopGH_eq_of_iso {m : ℕ} {R S : RawBoundaryMap m}
+theorem rawScoopGH_eq_of_iso {m : ℕ} {R S : RawBoundaryMap m}
     (h : RawBoundaryMapIso R S) : rawScoopGH R = rawScoopGH S := by
   have htree := R.scoopTree_eq_of_iso h
   let eR := rawScoopIsometry R
@@ -61,7 +61,7 @@ private theorem rawScoopGH_eq_of_iso {m : ℕ} {R S : RawBoundaryMap m}
   exact ⟨eR.trans eS.symm⟩
 
 /-- The GH class of a quotient boundary map's simplified external space. -/
-def boundaryScoopGH {m : ℕ} : BoundaryMap m → GHSpace :=
+@[expose] def boundaryScoopGH {m : ℕ} : BoundaryMap m → GHSpace :=
   BoundaryMap.elim rawScoopGH fun _ _ => rawScoopGH_eq_of_iso
 
 /-- The representative computation of the quotient scoop GH class. -/

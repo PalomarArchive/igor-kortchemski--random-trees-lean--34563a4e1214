@@ -91,7 +91,7 @@ def RawOrientedRootedMap.toBoundary {m : ℕ} (R : RawOrientedRootedMap m) : Raw
   ⟨R.rotation.toPlanar, R.rootDart⟩
 
 /-- Dart renamings preserving both rotations and the root dart. -/
-def RawBoundaryMapIso {m : ℕ} (R S : RawBoundaryMap m) : Prop :=
+@[expose] def RawBoundaryMapIso {m : ℕ} (R S : RawBoundaryMap m) : Prop :=
   ∃ (e : Fin (2 * m) ≃ Fin (2 * m))
     (_hα : ∀ d, e (R.rotation.edge d) = S.rotation.edge (e d))
     (_hσ : ∀ d, e (R.rotation.vertex d) = S.rotation.vertex (e d)),
@@ -109,7 +109,8 @@ theorem rawBoundaryMapIso_iff {m : ℕ} {R S : RawBoundaryMap m} :
   · rintro ⟨e, hα, hσ, hr⟩
     exact ⟨e, hα, hσ, hr⟩
 
-private theorem rawBoundaryMapIso_equivalence (m : ℕ) :
+/-- Rooted isomorphism of raw boundary maps is an equivalence relation. -/
+theorem rawBoundaryMapIso_equivalence (m : ℕ) :
     Equivalence (@RawBoundaryMapIso m) := by
   refine ⟨?_, ?_, ?_⟩
   · intro R
@@ -132,17 +133,18 @@ private theorem rawBoundaryMapIso_equivalence (m : ℕ) :
       simp only [Equiv.trans_apply, hσ, hσ']
     · simp only [Equiv.trans_apply, hr, hr']
 
-private def boundaryMapSetoid (m : ℕ) : Setoid (RawBoundaryMap m) where
+/-- The setoid of raw boundary maps with `m` edges under rooted isomorphism. -/
+@[expose] def boundaryMapSetoid (m : ℕ) : Setoid (RawBoundaryMap m) where
   r := RawBoundaryMapIso
   iseqv := rawBoundaryMapIso_equivalence m
 
 /-- Rooted planar maps with a boundary and `m` edges, up to root-preserving isomorphism. -/
-def BoundaryMap (m : ℕ) := Quotient (boundaryMapSetoid m)
+@[expose] def BoundaryMap (m : ℕ) := Quotient (boundaryMapSetoid m)
 
 namespace BoundaryMap
 
 /-- Include a raw boundary map in its isomorphism quotient. -/
-def ofRaw {m : ℕ} (R : RawBoundaryMap m) : BoundaryMap m := Quotient.mk _ R
+@[expose] def ofRaw {m : ℕ} (R : RawBoundaryMap m) : BoundaryMap m := Quotient.mk _ R
 
 /-- Equality of quotient images is exactly rooted isomorphism. -/
 theorem ofRaw_eq_iff {m : ℕ} {R S : RawBoundaryMap m} :
@@ -155,7 +157,7 @@ theorem ofRaw_surjective {m : ℕ} : Function.Surjective (@ofRaw m) := by
   exact Quotient.inductionOn M fun R => ⟨R, rfl⟩
 
 /-- Eliminate a boundary map using invariance under rooted isomorphism. -/
-protected def elim {m : ℕ} {α : Sort*} (f : RawBoundaryMap m → α)
+@[expose] protected def elim {m : ℕ} {α : Sort*} (f : RawBoundaryMap m → α)
     (h : ∀ R S, RawBoundaryMapIso R S → f R = f S) : BoundaryMap m → α :=
   Quotient.lift f (fun _ _ hRS => h _ _ hRS)
 
@@ -248,13 +250,14 @@ def IsTriangulation : Prop :=
 
 /-! ### Splitting at pinch points -/
 
-private theorem isExternal_externalWalk (i : ℕ) :
+/-- Every dart of the walk around the external face is external. -/
+theorem isExternal_externalWalk (i : ℕ) :
     R.IsExternal ((R.rotation.facePerm ^ i) (R.rotation.edge R.rootDart)) := by
   exact (Equiv.Perm.SameCycle.refl R.rotation.facePerm _).pow_right
 
 /-- The `i`th dart of the walk around the external face, starting with `edge rootDart`, whose
 origin is the target of the root dart. -/
-def externalWalk (i : ℕ) : R.ExternalDart :=
+@[expose] def externalWalk (i : ℕ) : R.ExternalDart :=
   ⟨(R.rotation.facePerm ^ i) (R.rotation.edge R.rootDart), R.isExternal_externalWalk i⟩
 
 /-- The underlying dart of the external walk. -/
@@ -267,7 +270,7 @@ open scoped Classical in
 /-- The first external dart met by turning `x` by `σ⁻¹`, at least once. The `getD x` fallback
 is unreachable when the vertex orbit of `x` meets the external face, since the bounded search
 covers a full vertex cycle. -/
-private def prevExternal (x : Fin (2 * m)) : Fin (2 * m) :=
+@[expose] def prevExternal (x : Fin (2 * m)) : Fin (2 * m) :=
   (((List.range (2 * m)).map fun j => (R.rotation.vertex.symm ^ (j + 1)) x).find?
     fun y => decide (R.IsExternal y)).getD x
 
@@ -275,7 +278,7 @@ open scoped Classical in
 /-- The first external dart met by turning `x` by `σ`, at least once. The `getD x` fallback is
 unreachable when the vertex orbit of `x` meets the external face, since the bounded search
 covers a full vertex cycle. -/
-private def nextExternal (x : Fin (2 * m)) : Fin (2 * m) :=
+@[expose] def nextExternal (x : Fin (2 * m)) : Fin (2 * m) :=
   (((List.range (2 * m)).map fun j => (R.rotation.vertex ^ (j + 1)) x).find?
     fun y => decide (R.IsExternal y)).getD x
 
@@ -304,15 +307,18 @@ private theorem nextExternal_data (x : Fin (2 * m))
   exact ⟨k, hk, hPk, he, hmin⟩
 
 open scoped Classical in
-private def scoopFaceFun (d : Fin (2 * m)) : Fin (2 * m) :=
+/-- The underlying function of the split face permutation `scoopFacePerm`. -/
+@[expose] def scoopFaceFun (d : Fin (2 * m)) : Fin (2 * m) :=
   if R.IsExternal d then R.prevExternal (R.rotation.facePerm d) else R.rotation.facePerm d
 
 open scoped Classical in
-private def scoopFaceInvFun (d : Fin (2 * m)) : Fin (2 * m) :=
+/-- The inverse function of the split face permutation `scoopFacePerm`. -/
+@[expose] def scoopFaceInvFun (d : Fin (2 * m)) : Fin (2 * m) :=
   if R.IsExternal d then R.rotation.facePerm.symm (R.nextExternal d)
   else R.rotation.facePerm.symm d
 
-private theorem scoopFace_leftInverse : Function.LeftInverse R.scoopFaceInvFun R.scoopFaceFun := by
+/-- `scoopFaceInvFun` is a left inverse of `scoopFaceFun`. -/
+theorem scoopFace_leftInverse : Function.LeftInverse R.scoopFaceInvFun R.scoopFaceFun := by
   intro d
   by_cases hd : R.IsExternal d
   · obtain ⟨k, hk, hPk, he, hmin⟩ := R.prevExternal_data (R.rotation.facePerm d)
@@ -350,14 +356,15 @@ private theorem scoopFace_leftInverse : Function.LeftInverse R.scoopFaceInvFun R
       fun h => hd ((R.isExternal_facePerm_iff d).1 h)
     simp [scoopFaceFun, scoopFaceInvFun, hd, hφ]
 
-private theorem scoopFace_rightInverse :
+/-- `scoopFaceInvFun` is a right inverse of `scoopFaceFun`. -/
+theorem scoopFace_rightInverse :
     Function.RightInverse R.scoopFaceInvFun R.scoopFaceFun := by
   exact R.scoopFace_leftInverse.rightInverse_of_card_le (le_refl _)
 
 /-- The split face permutation `φ'`. It agrees with `facePerm` on internal darts. On an external
 dart `d` it is the first external dart met by turning `facePerm d` by `σ⁻¹` around the target of
 `d`, the next external dart of the same simple component. -/
-def scoopFacePerm : Equiv.Perm (Fin (2 * m)) where
+@[expose] def scoopFacePerm : Equiv.Perm (Fin (2 * m)) where
   toFun := R.scoopFaceFun
   invFun := R.scoopFaceInvFun
   left_inv := R.scoopFace_leftInverse
@@ -429,7 +436,7 @@ theorem scoopFacePerm_apply_of_isExternal {d : Fin (2 * m)}
   simp only [scoopFacePerm, Equiv.coe_fn_mk, scoopFaceFun, hd, he, ite_true]
 
 /-- The split vertex rotation `σ' = φ' ∘ α`, which cuts `σ` at every external corner. -/
-def scoopVertexPerm : Equiv.Perm (Fin (2 * m)) := R.rotation.edge.trans R.scoopFacePerm
+@[expose] def scoopVertexPerm : Equiv.Perm (Fin (2 * m)) := R.rotation.edge.trans R.scoopFacePerm
 
 /-- The split vertex permutation is `φ'` after `α`. -/
 theorem scoopVertexPerm_apply (d : Fin (2 * m)) :
@@ -438,7 +445,7 @@ theorem scoopVertexPerm_apply (d : Fin (2 * m)) :
 
 /-- `φ'` restricted to the external face: its cycles are the boundaries of the simple
 components. -/
-def scoopPerm : Equiv.Perm R.ExternalDart :=
+@[expose] def scoopPerm : Equiv.Perm R.ExternalDart :=
   R.scoopFacePerm.subtypePerm R.isExternal_scoopFacePerm_iff
 
 /-- The underlying action of the restricted split face permutation. -/
@@ -466,7 +473,7 @@ open scoped Classical in
 /-- The first dart of a component in the external walk, i.e. its traversal dart leaving the
 parent corner. The `getD 0` fallback is unreachable: `firstDart_eq_externalWalk` finds a match
 below `perimeter`, hence within the bounded search. -/
-def firstDart (c : R.Component) : R.ExternalDart :=
+@[expose] def firstDart (c : R.Component) : R.ExternalDart :=
   R.externalWalk
     (((List.range (2 * m)).find? fun i => decide (R.walkComponent i = c)).getD 0)
 

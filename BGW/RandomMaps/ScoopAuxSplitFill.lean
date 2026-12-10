@@ -34,7 +34,7 @@ variable {m : ℕ} (R : RawBoundaryMap m)
 
 /-- A dart belongs to the filling of a component when it is reachable from one of its external
 darts by `α` and the split rotation `σ'`. -/
-def InFilling (c : R.Component) (d : Fin (2 * m)) : Prop :=
+@[expose] def InFilling (c : R.Component) (d : Fin (2 * m)) : Prop :=
   ∃ e : R.ExternalDart, orbit R.scoopPerm e = c ∧
     ∃ g ∈ Subgroup.closure
       ({R.rotation.edge, R.scoopVertexPerm} : Set (Equiv.Perm (Fin (2 * m)))), g e.1 = d
@@ -43,9 +43,10 @@ def InFilling (c : R.Component) (d : Fin (2 * m)) : Prop :=
 abbrev FillingDart (c : R.Component) := {d : Fin (2 * m) // R.InFilling c d}
 
 /-- The number of edges of the filling of a component. -/
-def fillingEdges (c : R.Component) : ℕ := Nat.card (R.FillingDart c) / 2
+@[expose] def fillingEdges (c : R.Component) : ℕ := Nat.card (R.FillingDart c) / 2
 
-private theorem inFilling_edge_iff (c : R.Component) (d : Fin (2 * m)) :
+/-- A filling is closed under the edge involution. -/
+theorem inFilling_edge_iff (c : R.Component) (d : Fin (2 * m)) :
     R.InFilling c (R.rotation.edge d) ↔ R.InFilling c d := by
   have hforward (x : Fin (2 * m)) (hx : R.InFilling c x) :
       R.InFilling c (R.rotation.edge x) := by
@@ -58,7 +59,8 @@ private theorem inFilling_edge_iff (c : R.Component) (d : Fin (2 * m)) :
     rwa [R.rotation.edge_involutive d] at hx
   · exact hforward d
 
-private theorem inFilling_scoopVertexPerm_iff (c : R.Component) (d : Fin (2 * m)) :
+/-- A filling is closed under the split vertex rotation. -/
+theorem inFilling_scoopVertexPerm_iff (c : R.Component) (d : Fin (2 * m)) :
     R.InFilling c (R.scoopVertexPerm d) ↔ R.InFilling c d := by
   have hforward (x : Fin (2 * m)) (hx : R.InFilling c x) :
       R.InFilling c (R.scoopVertexPerm x) := by
@@ -75,7 +77,8 @@ private theorem inFilling_scoopVertexPerm_iff (c : R.Component) (d : Fin (2 * m)
       exact R.scoopVertexPerm.symm_apply_apply d
   · exact hforward d
 
-private theorem natCard_fillingDart (c : R.Component) :
+/-- A filling has `2 * fillingEdges c` darts. -/
+theorem natCard_fillingDart (c : R.Component) :
     Nat.card (R.FillingDart c) = 2 * R.fillingEdges c := by
   let α := R.rotation.edge.subtypePerm (R.inFilling_edge_iff c)
   have hα : ∀ d, α (α d) = d := by
@@ -89,23 +92,28 @@ private theorem natCard_fillingDart (c : R.Component) :
   rw [fillingEdges, hk]
   omega
 
-private def fillingEquiv (c : R.Component) : R.FillingDart c ≃ Fin (2 * R.fillingEdges c) :=
+/-- A chosen numbering of the darts of a filling. -/
+@[expose] def fillingEquiv (c : R.Component) : R.FillingDart c ≃ Fin (2 * R.fillingEdges c) :=
   (Finite.equivFin _).trans (finCongr (R.natCard_fillingDart c))
 
-private def fillingEdgePerm (c : R.Component) : Equiv.Perm (Fin (2 * R.fillingEdges c)) :=
+/-- The edge involution of a filling, on its numbered darts. -/
+@[expose] def fillingEdgePerm (c : R.Component) : Equiv.Perm (Fin (2 * R.fillingEdges c)) :=
   (R.fillingEquiv c).permCongr (R.rotation.edge.subtypePerm (R.inFilling_edge_iff c))
 
-private def fillingVertexPerm (c : R.Component) : Equiv.Perm (Fin (2 * R.fillingEdges c)) :=
+/-- The vertex rotation of a filling (the split rotation `σ'`), on its numbered darts. -/
+@[expose] def fillingVertexPerm (c : R.Component) : Equiv.Perm (Fin (2 * R.fillingEdges c)) :=
   (R.fillingEquiv c).permCongr (R.scoopVertexPerm.subtypePerm (R.inFilling_scoopVertexPerm_iff c))
 
-private theorem fillingEdgePerm_involutive (c : R.Component) (d) :
+/-- The edge permutation of a filling is an involution. -/
+theorem fillingEdgePerm_involutive (c : R.Component) (d) :
     R.fillingEdgePerm c (R.fillingEdgePerm c d) = d := by
   apply (R.fillingEquiv c).symm.injective
   apply Subtype.ext
   simp only [fillingEdgePerm, Equiv.permCongr_apply, Equiv.symm_apply_apply]
   exact R.rotation.edge_involutive _
 
-private theorem fillingEdgePerm_fixedPointFree (c : R.Component) (d) :
+/-- The edge permutation of a filling has no fixed point. -/
+theorem fillingEdgePerm_fixedPointFree (c : R.Component) (d) :
     R.fillingEdgePerm c d ≠ d := by
   intro h
   have hx := congrArg (fun x => ((R.fillingEquiv c).symm x).1) h
@@ -175,7 +183,8 @@ private theorem filling_group_trans (c : R.Component) (d e : R.FillingDart c) :
     simp [hde]
   rw [hd', hee]
 
-private theorem fillingRotation_connected (c : R.Component) :
+/-- The rotation system of a filling is connected. -/
+theorem fillingRotation_connected (c : R.Component) :
     RotationConnected (R.fillingEdgePerm c) (R.fillingVertexPerm c) := by
   let α := R.rotation.edge.subtypePerm (R.inFilling_edge_iff c)
   let σ := R.scoopVertexPerm.subtypePerm (R.inFilling_scoopVertexPerm_iff c)
@@ -233,7 +242,8 @@ private theorem fillingRotation_connected (c : R.Component) :
     rw [hfold, foldl_eq_prod_reverse, hprod, hgd]
   exact permCongr_rotationConnected (R.fillingEquiv c) α σ S
 
-private theorem fillingRotation_genus_zero (c : R.Component) :
+/-- The rotation system of a filling has genus zero. -/
+theorem fillingRotation_genus_zero (c : R.Component) :
     Nat.card (OrbitClass (R.fillingVertexPerm c)) +
       Nat.card (OrbitClass ((R.fillingEdgePerm c).trans (R.fillingVertexPerm c))) =
         R.fillingEdges c + 2 := by
@@ -268,12 +278,15 @@ private theorem fillingRotation_genus_zero (c : R.Component) :
   exact R.split_genus_zero_of_local_euler R.fillingEdges R.natCard_fillingDart
     R.inFilling_scoopVertexPerm_iff hφ hle c
 
-private theorem inFilling_edge_firstDart (c : R.Component) :
+/-- The reversal of the first dart of a component lies in its filling. -/
+theorem inFilling_edge_firstDart (c : R.Component) :
     R.InFilling c (R.rotation.edge (R.firstDart c).1) := by
   refine ⟨R.firstDart c, R.orbit_firstDart c, R.rotation.edge, ?_, rfl⟩
   exact Subgroup.subset_closure (by simp)
 
-private def rawFilling (c : R.Component) : RawBoundaryMap (R.fillingEdges c) where
+/-- The raw boundary map of the filling of a component, rooted at the reversal of its first
+dart. -/
+@[expose] def rawFilling (c : R.Component) : RawBoundaryMap (R.fillingEdges c) where
   rotation :=
     { edge := R.fillingEdgePerm c
       vertex := R.fillingVertexPerm c
@@ -285,7 +298,7 @@ private def rawFilling (c : R.Component) : RawBoundaryMap (R.fillingEdges c) whe
 
 /-- The filling of a component: the darts reachable by `α` and `σ'`, with rotation `σ'`, rooted
 at the reversal of the component's first traversal dart (also for a monogon). -/
-def filling (c : R.Component) : BoundaryMap (R.fillingEdges c) :=
+@[expose] def filling (c : R.Component) : BoundaryMap (R.fillingEdges c) :=
   BoundaryMap.ofRaw (R.rawFilling c)
 
 /-- A filling representative has the transported rotations and the reversed first-dart root. -/
@@ -318,6 +331,26 @@ theorem fillingEdges_pos (c : R.Component) : 0 < R.fillingEdges c := by
 theorem finsum_fillingEdges : ∑ᶠ c : R.Component, R.fillingEdges c = m := by
   exact R.split_filling_card_sum R.fillingEdges R.natCard_fillingDart
 
+/-- Rooted-isomorphic raw maps have the same perimeter. -/
+theorem perimeter_eq_of_iso {S : RawBoundaryMap m} (h : RawBoundaryMapIso R S) :
+    R.perimeter = S.perimeter := by
+  exact perimeter_iso_aux h
+
+/-- Rooted-isomorphic raw maps have simple boundaries simultaneously. -/
+theorem isSimpleBoundary_eq_of_iso {S : RawBoundaryMap m} (h : RawBoundaryMapIso R S) :
+    R.IsSimpleBoundary = S.IsSimpleBoundary := by
+  exact isSimpleBoundary_iso_aux h
+
+/-- Rooted-isomorphic raw maps have the same number of inner vertices. -/
+theorem innerVertexCount_eq_of_iso {S : RawBoundaryMap m} (h : RawBoundaryMapIso R S) :
+    R.innerVertexCount = S.innerVertexCount := by
+  exact innerVertexCount_iso_aux h
+
+/-- Rooted-isomorphic raw maps are triangulations with boundary simultaneously. -/
+theorem isTriangulation_eq_of_iso {S : RawBoundaryMap m} (h : RawBoundaryMapIso R S) :
+    R.IsTriangulation = S.IsTriangulation := by
+  exact isTriangulation_iso_aux h
+
 end RawBoundaryMap
 
 /-! ### Observables on the quotient -/
@@ -326,37 +359,21 @@ namespace BoundaryMap
 
 variable {m : ℕ}
 
-private theorem perimeter_iso {R S : RawBoundaryMap m} (h : RawBoundaryMapIso R S) :
-    R.perimeter = S.perimeter := by
-  exact perimeter_iso_aux h
-
-private theorem isSimpleBoundary_iso {R S : RawBoundaryMap m} (h : RawBoundaryMapIso R S) :
-    R.IsSimpleBoundary = S.IsSimpleBoundary := by
-  exact isSimpleBoundary_iso_aux h
-
-private theorem innerVertexCount_iso {R S : RawBoundaryMap m} (h : RawBoundaryMapIso R S) :
-    R.innerVertexCount = S.innerVertexCount := by
-  exact innerVertexCount_iso_aux h
-
-private theorem isTriangulation_iso {R S : RawBoundaryMap m} (h : RawBoundaryMapIso R S) :
-    R.IsTriangulation = S.IsTriangulation := by
-  exact isTriangulation_iso_aux h
-
 /-- The perimeter of a boundary map. -/
-def perimeter : BoundaryMap m → ℕ :=
-  BoundaryMap.elim RawBoundaryMap.perimeter fun _ _ => perimeter_iso
+@[expose] def perimeter : BoundaryMap m → ℕ :=
+  BoundaryMap.elim RawBoundaryMap.perimeter fun R _ => R.perimeter_eq_of_iso
 
 /-- Simplicity of the boundary of a boundary map. -/
-def IsSimpleBoundary : BoundaryMap m → Prop :=
-  BoundaryMap.elim RawBoundaryMap.IsSimpleBoundary fun _ _ => isSimpleBoundary_iso
+@[expose] def IsSimpleBoundary : BoundaryMap m → Prop :=
+  BoundaryMap.elim RawBoundaryMap.IsSimpleBoundary fun R _ => R.isSimpleBoundary_eq_of_iso
 
 /-- The number of inner vertices of a boundary map. -/
-def innerVertexCount : BoundaryMap m → ℕ :=
-  BoundaryMap.elim RawBoundaryMap.innerVertexCount fun _ _ => innerVertexCount_iso
+@[expose] def innerVertexCount : BoundaryMap m → ℕ :=
+  BoundaryMap.elim RawBoundaryMap.innerVertexCount fun R _ => R.innerVertexCount_eq_of_iso
 
 /-- A boundary map is a triangulation with boundary. -/
-def IsTriangulation : BoundaryMap m → Prop :=
-  BoundaryMap.elim RawBoundaryMap.IsTriangulation fun _ _ => isTriangulation_iso
+@[expose] def IsTriangulation : BoundaryMap m → Prop :=
+  BoundaryMap.elim RawBoundaryMap.IsTriangulation fun R _ => R.isTriangulation_eq_of_iso
 
 /-- The tree of components of a boundary map. -/
 def scoopTree : BoundaryMap m → PlaneTree :=
@@ -784,7 +801,7 @@ abbrev ScoopData : Type :=
     ∀ b : BlackVertex t.1, SimpleFilling (childCount t.1 b.1.1 + 1)
 
 /-- The scoop decomposition of a raw boundary map. -/
-def RawBoundaryMap.scoopSplit {m : ℕ} (R : RawBoundaryMap m) : ScoopData :=
+@[expose] def RawBoundaryMap.scoopSplit {m : ℕ} (R : RawBoundaryMap m) : ScoopData :=
   ⟨⟨R.scoopTree, R.two_le_size_scoopTree⟩, fun b =>
     ⟨⟨_, R.filling (R.componentEquiv b)⟩, R.isSimpleBoundary_filling _,
       R.perimeter_filling_componentEquiv b⟩⟩
@@ -877,8 +894,9 @@ private theorem simpleFilling_heq_aux {p q : ℕ} (hp : p = q)
   cases hp
   exact heq_of_eq (Subtype.ext (eq_of_heq hxy))
 
-private theorem scoopSplit_iso {m : ℕ} {R S : RawBoundaryMap m} (h : RawBoundaryMapIso R S) :
-    R.scoopSplit = S.scoopSplit := by
+/-- Rooted-isomorphic raw maps have the same scoop decomposition. -/
+theorem RawBoundaryMap.scoopSplit_eq_of_iso {m : ℕ} (R : RawBoundaryMap m) {S : RawBoundaryMap m}
+    (h : RawBoundaryMapIso R S) : R.scoopSplit = S.scoopSplit := by
   have ht : R.scoopTree = S.scoopTree := R.scoopTree_eq_of_iso h
   unfold RawBoundaryMap.scoopSplit
   apply Sigma.ext (Subtype.ext ht)
@@ -904,8 +922,8 @@ private theorem scoopSplit_iso {m : ℕ} {R S : RawBoundaryMap m} (h : RawBounda
     (filling_heq_of_eq hc)
 
 /-- The scoop decomposition of a boundary map. -/
-def BoundaryMap.scoopSplit {m : ℕ} : BoundaryMap m → ScoopData :=
-  BoundaryMap.elim RawBoundaryMap.scoopSplit fun _ _ => scoopSplit_iso
+@[expose] def BoundaryMap.scoopSplit {m : ℕ} : BoundaryMap m → ScoopData :=
+  BoundaryMap.elim RawBoundaryMap.scoopSplit fun R _ => R.scoopSplit_eq_of_iso
 
 /-- The decomposition on representatives. -/
 @[simp] theorem BoundaryMap.scoopSplit_ofRaw {m : ℕ} (R : RawBoundaryMap m) :
