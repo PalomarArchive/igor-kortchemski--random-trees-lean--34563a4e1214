@@ -1,0 +1,16 @@
+old full name	new full name	old visibility	new visibility
+_private.BGW.Combinatorics.NonCrossing.GeodesicKreweras.0.BGW.Combinatorics.NonCrossing.prefixPartitionRaw	BGW.Combinatorics.NonCrossing.prefixPartitionRaw	private	public
+_private.BGW.Combinatorics.NonCrossing.GeodesicKreweras.0.BGW.Combinatorics.NonCrossing.isNonCrossing_prefixPartitionRaw	BGW.Combinatorics.NonCrossing.isNonCrossing_prefixPartitionRaw	private	public
+_private.BGW.Multitype.TwoType.BorelOffspringRows.0.BGW.Multitype.TwoType.LongCycleFactorization.subcriticalRowPMF	BGW.Multitype.TwoType.LongCycleFactorization.subcriticalRowPMF	private	public
+_private.BGW.Multitype.TwoType.BorelOffspringRows.0.BGW.Multitype.TwoType.LongCycleFactorization.subcriticalRowPMF._proof_1	BGW.Multitype.TwoType.LongCycleFactorization.subcriticalRowPMF._proof_1	private	public
+_private.BGW.Multitype.TwoType.BorelOffspringRows.0.BGW.Multitype.TwoType.LongCycleFactorization.subcriticalRowPMF.congr_simp	BGW.Multitype.TwoType.LongCycleFactorization.subcriticalRowPMF.congr_simp	private	public
+_private.BGW.Multitype.TwoType.JointBridgeLimitCoreAux.0.BGW.Multitype.TwoType.extendTwoCoordinateIncrements	BGW.Multitype.TwoType.extendTwoCoordinateIncrements	private	public
+_private.BGW.Multitype.TwoType.JointBridgeLimitCoreAux.0.BGW.Multitype.TwoType.ordinaryResidualClockObservation	BGW.Multitype.TwoType.ordinaryResidualClockObservation	private	public
+_private.BGW.Multitype.TwoType.JointBridgeLimitCoreAux.0.BGW.Multitype.TwoType.ordinaryResidualClockLaw._proof_1	BGW.Multitype.TwoType.ordinaryResidualClockLaw._proof_1	private	public
+_private.BGW.Multitype.TwoType.OrdinaryVervaat.0.BGW.Multitype.TwoType.zeroPadTime	BGW.Multitype.TwoType.zeroPadTime	private	public
+_private.BGW.Multitype.TwoType.OrdinaryVervaat.0.BGW.Multitype.TwoType.zeroPadTime._proof_1	BGW.Multitype.TwoType.zeroPadTime._proof_1	private	public
+_private.BGW.Multitype.TwoType.OrdinaryVervaat.0.BGW.Multitype.TwoType.zeroPadTime._proof_2	BGW.Multitype.TwoType.zeroPadTime._proof_2	private	public
+_private.BGW.Multitype.TwoType.OrdinaryVervaat.0.BGW.Multitype.TwoType.zeroPadTime.eq_1	BGW.Multitype.TwoType.zeroPadTime.eq_1	private	public
+_private.BGW.Multitype.TwoType.OrdinaryVervaat.0.BGW.Multitype.TwoType.zeroPadFun	BGW.Multitype.TwoType.zeroPadFun	private	public
+_private.BGW.Multitype.TwoType.OrdinaryVervaat.0.BGW.Multitype.TwoType.zeroPadFun.eq_1	BGW.Multitype.TwoType.zeroPadFun.eq_1	private	public
+_private.BGW.Multitype.TwoType.OrdinaryVervaat.0.BGW.Multitype.TwoType.isCadlag_zeroPadFun	BGW.Multitype.TwoType.isCadlag_zeroPadFun	private	public

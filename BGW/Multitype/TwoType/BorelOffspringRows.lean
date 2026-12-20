@@ -188,7 +188,7 @@ theorem row_mean (p : ℝ≥0) (hp : p < 1) :
   field_simp
   ring
 /-- The subcritical atom constructor underlying the totalized [FerayKortchemski2018] PMF. -/
-private noncomputable def subcriticalRowPMF (p : ℝ≥0) (hp : p < 1) : PMF ℕ :=
+noncomputable def subcriticalRowPMF (p : ℝ≥0) (hp : p < 1) : PMF ℕ :=
   ⟨fun k => (row p k : ℝ≥0∞), ENNReal.summable.hasSum_iff.mpr (row_prob p hp)⟩
 /-- The [FerayKortchemski2018] row as a PMF, totalized by `PMF.pure 0` for `p >= 1`. -/
 @[no_expose] noncomputable def rowPMF (p : ℝ≥0) : PMF ℕ :=

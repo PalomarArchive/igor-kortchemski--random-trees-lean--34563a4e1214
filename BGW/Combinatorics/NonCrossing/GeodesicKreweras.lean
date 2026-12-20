@@ -295,7 +295,7 @@ theorem card_minimalFactorization_finRotate_mul_symm {n : ℕ} (σ : Equiv.Perm 
 
 /-- The raw cycle partition of the first `K` paper word factors. The zero prefix is the identity;
 `List.take` saturates beyond the word length. -/
-private noncomputable def prefixPartitionRaw (n K : ℕ)
+noncomputable def prefixPartitionRaw (n K : ℕ)
     (f : MinimalFactorization (finRotate n)) :
     Finpartition (Finset.univ : Finset (Fin n)) :=
   cyclePartition (f.1.1.take K).reverse.prod
@@ -315,7 +315,7 @@ theorem isGeodesic_prefixProduct (n K : ℕ)
       List.take_of_length_le (le_refl _)]
 
 /-- A prefix of a minimal long-cycle factorization has noncrossing cycle blocks. -/
-private theorem isNonCrossing_prefixPartitionRaw (n K : ℕ)
+theorem isNonCrossing_prefixPartitionRaw (n K : ℕ)
     (f : MinimalFactorization (finRotate n)) : IsNonCrossing (prefixPartitionRaw n K f) := by
   exact isNonCrossing_cyclePartition_of_isGeodesic (isGeodesic_prefixProduct n K f)
 

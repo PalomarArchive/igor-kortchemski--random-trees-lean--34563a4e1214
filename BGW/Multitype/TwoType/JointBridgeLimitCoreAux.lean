@@ -83,7 +83,7 @@ def pairSnd {T : ℝ} (f : D T (ℝ × ℝ)) : D T ℝ :=
   rfl
 
 /-- Extend a finite two-coordinate increment vector by `(0,0)`, reusing the scalar extension. -/
-private def extendTwoCoordinateIncrements {N A B : ℕ} (p : TwoCoordinateBridge N A B) :
+def extendTwoCoordinateIncrements {N A B : ℕ} (p : TwoCoordinateBridge N A B) :
     ℕ → ℕ × ℕ := fun i =>
   (extendIncrements (fun k => (p.val k).1) i,
     extendIncrements (fun k => (p.val k).2) i)
@@ -286,7 +286,7 @@ theorem ordinaryResidualLaw_eq_map (w : ℕ → VertexType → ℕ → ℝ≥0)
   rfl
 
 /-- Pair the ordinary residual path with its scalar uniform clock error. -/
-private noncomputable def ordinaryResidualClockObservation (N K : ℕ) (Dcirc : ℝ)
+noncomputable def ordinaryResidualClockObservation (N K : ℕ) (Dcirc : ℝ)
     (x : ℕ → ℕ × ℕ) : D 1 ℝ × ℝ :=
   (ordinaryResidualPath N Dcirc x, clockError N K x)
 
@@ -297,7 +297,7 @@ private theorem measurable_ordinaryResidualClockObservation (N K : ℕ) (Dcirc :
 
 /-- Joint law of the ordinary residual path and uniform clock error on an ordinary bridge cell
 of positive length and positive weight. Positive length excludes the positive-weight empty cell. -/
-@[nolint unusedArguments, no_expose]
+@[nolint unusedArguments]
 noncomputable def ordinaryResidualClockLaw (w : ℕ → VertexType → ℕ → ℝ≥0)
     (N A K : ℕ → ℕ) (Dcirc : ℕ → ℝ) (n : ℕ)
     (_hN : 0 < N n)

@@ -1,22 +1,23 @@
-# Formalization report — Random Trees 1.1.0
+# Formalization report — Random Trees 1.1.1
 
-Release date **2026-12-10**. Development revision `f490f6f0490c3d7852bbaa5ca37767346024fbf8`.
+Release date **2026-12-20**. Development revision `f469675f530ba424e82300b3384e56a707ab7c5c`.
 
-The development revision of this release was checked on Linux on 2026-12-10 with
+The development revision of this release was checked on Linux on 2026-12-20 with
 `python3 scripts/check.py` (Lean 4.35.0 and the pinned Mathlib). The checker passed: the
 import-graph check, the build of the library and both vendored libraries (2,776 modules), the
 11 test suppliers and 343 consumers with warnings as errors, `docBlame` (0 errors in 43,575
-declarations), and an audit of 71,641 public, private and generated constants, which use only
+declarations), and an audit of 71,640 public, private and generated constants, which use only
 the standard axioms `propext`, `Classical.choice` and `Quot.sound`. This release
 tree has the same Lean sources, tests, vendored libraries, Lake configuration and
 `scripts/check.py` as that revision (compared file by file). To reproduce, run
 `python3 scripts/check.py` on a checkout with the pinned Lean and Mathlib versions.
 
-Version `1.1.0` changes no proof and no statement of a `1.0.1` public declaration: it makes
-declarations of `BGW.RandomMaps` public and exposes definitions (see the
-[changelog](CHANGELOG.md)). The library's freeze records
-of the affected statements were compared before and after; the differences are listed in
-[docs/renames/2026-12-10-certificate.md](docs/renames/2026-12-10-certificate.md).
+Version `1.1.1` changes no proof and no statement of a `1.1.0` public declaration: it makes eight
+helpers of `BGW.Combinatorics.NonCrossing` and `BGW.Multitype.TwoType` public and exposes
+`ordinaryResidualClockLaw` (see the [changelog](CHANGELOG.md)). The library's freeze records of
+the affected statements were compared before and after; the differences are listed in
+[docs/renames/2026-12-20-certificate.md](docs/renames/2026-12-20-certificate.md), and those of
+`1.1.0` in [docs/renames/2026-12-10-certificate.md](docs/renames/2026-12-10-certificate.md).
 
 ## Source correspondence and scope
 

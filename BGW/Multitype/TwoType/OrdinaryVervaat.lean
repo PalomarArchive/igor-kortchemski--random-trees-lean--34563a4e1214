@@ -85,7 +85,8 @@ noncomputable def jointVervaatStep (N : ℕ) (Dcirc : ℝ) (A : ℕ) (x : ℕ �
   pairedPath (stepPath (r.rotate j) Dcirc)
     (stepPath ((ordinaryClockIncrements N x).rotate j) A)
 
-private noncomputable def zeroPadTime (t : Set.Icc (0 : ℝ) 2) : Set.Icc (0 : ℝ) 1 :=
+/-- The source time `t - 1` of a translated time `t ∈ [0,2]`, projected onto `[0,1]`. -/
+noncomputable def zeroPadTime (t : Set.Icc (0 : ℝ) 2) : Set.Icc (0 : ℝ) 1 :=
   Set.projIcc 0 1 zero_le_one ((t : ℝ) - 1)
 
 private theorem continuous_zeroPadTime : Continuous zeroPadTime := by
@@ -96,10 +97,12 @@ private theorem zeroPadTime_apply_of_ge {t : Set.Icc (0 : ℝ) 2} (ht : 1 ≤ (t
   rw [zeroPadTime, Set.projIcc_of_mem zero_le_one]
   exact ⟨by linarith [t.2.1], by linarith [t.2.2]⟩
 
-private noncomputable def zeroPadFun (f : D 1 ℝ) (t : Set.Icc (0 : ℝ) 2) : ℝ :=
+/-- The function underlying `zeroPad`: zero before translated time `1`, then the path at time `t - 1`. -/
+noncomputable def zeroPadFun (f : D 1 ℝ) (t : Set.Icc (0 : ℝ) 2) : ℝ :=
   if (t : ℝ) < 1 then 0 else f (zeroPadTime t)
 
-private theorem isCadlag_zeroPadFun (f : D 1 ℝ) : IsCadlag (zeroPadFun f) := by
+/-- The zero-padded function of a càdlàg unit path is càdlàg on `[0,2]`. -/
+theorem isCadlag_zeroPadFun (f : D 1 ℝ) : IsCadlag (zeroPadFun f) := by
   constructor
   · intro t
     by_cases ht : (t : ℝ) < 1

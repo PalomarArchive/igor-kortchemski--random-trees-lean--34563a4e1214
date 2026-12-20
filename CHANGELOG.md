@@ -1,5 +1,48 @@
 # Changelog
 
+## 1.1.1 — 2026-12-20
+
+Development-Revision: `f469675f530ba424e82300b3384e56a707ab7c5c`
+
+Patch release. Eight helpers of `BGW.Combinatorics.NonCrossing` and `BGW.Multitype.TwoType` that
+were `private` are now public, and `BGW.Multitype.TwoType.ordinaryResidualClockLaw` is exposed.
+The purpose is the same as in `1.1.0`: public definitions whose values use these helpers
+(`prefixPartition`, `rowPMF`, `ordinaryResidualClockLaw`, `zeroPad`) can be restated in a
+Comparator Challenge, which cannot declare a private constant. No public declaration of `1.1.0`
+is renamed or removed, and none changes its type. The Lean and Mathlib pins are those of `1.1.0`.
+
+### Formerly private declarations
+
+[`docs/renames/2026-12-20-public-helpers.tsv`](docs/renames/2026-12-20-public-helpers.tsv) maps
+each old private constant to the new one, together with seven compiler-generated auxiliaries
+(see below). None is renamed.
+
+| Module | Declarations (now public, same names) |
+| --- | --- |
+| `BGW.Combinatorics.NonCrossing.GeodesicKreweras` | `BGW.Combinatorics.NonCrossing.prefixPartitionRaw`, `isNonCrossing_prefixPartitionRaw` |
+| `BGW.Multitype.TwoType.BorelOffspringRows` | `BGW.Multitype.TwoType.LongCycleFactorization.subcriticalRowPMF` |
+| `BGW.Multitype.TwoType.JointBridgeLimitCoreAux` | `BGW.Multitype.TwoType.extendTwoCoordinateIncrements`, `ordinaryResidualClockObservation` |
+| `BGW.Multitype.TwoType.OrdinaryVervaat` | `BGW.Multitype.TwoType.zeroPadTime`, `zeroPadFun`, `isCadlag_zeroPadFun` |
+
+### Exposed definition
+
+`BGW.Multitype.TwoType.ordinaryResidualClockLaw` loses its `no_expose` attribute, so importing
+modules see its body. Its type is unchanged.
+
+### What is supported
+
+- **Names.** The supported interface now also contains these eight declarations, with the policy
+  of `1.1.0` (a supported name that is renamed or removed keeps a deprecated alias for at least
+  one minor release). `JointBridgeLimitCoreAux` is an `Aux` module: import its declarations
+  through `BGW.Multitype.TwoType.JointBridgeLimit`.
+- **Bodies.** As in `1.1.0`, the guarantee does not freeze the bodies of exposed definitions; a
+  Comparator Challenge that restates them pins this exact release.
+- **Generated names are not covered.** The auxiliaries `subcriticalRowPMF._proof_1`,
+  `subcriticalRowPMF.congr_simp`, `zeroPadTime._proof_1`, `zeroPadTime._proof_2`,
+  `zeroPadTime.eq_1`, `zeroPadFun.eq_1` and `ordinaryResidualClockLaw._proof_1` became public
+  with their declarations (all seven were private before). These names depend on the source text
+  and may change with any edit.
+
 ## 1.1.0 — 2026-12-10
 
 Development-Revision: `f490f6f0490c3d7852bbaa5ca37767346024fbf8`
