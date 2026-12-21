@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.2 — 2026-12-21
+
+Development-Revision: `f5d520a708e6994e1e1df7e58e5ce4a5f0f94a3d`
+
+Patch release. One new module, `BGW.RandomMaps.MapComputation`, with nineteen public computation
+lemmas for the rooted map quotients, the graph of a map, the shifted labels and the BDG/JS
+sampling law. No existing declaration is
+renamed, removed or changed. The Lean and Mathlib pins are those of `1.1.1`.
+
+Import it directly as `BGW.RandomMaps.MapComputation`; no aggregator imports it. It uses a
+proof-only `import all` of `BGW.RandomMaps.LabelledMobileAuxBase`, `LabelledMobileAuxContour`,
+`LabelledMobileAuxBridgeLaw` and `BGW.RandomMaps.LabelledMobile`,
+recorded in [`docs/renames/2026-12-21-map-computation.md`](docs/renames/2026-12-21-map-computation.md).
+
+| Namespace | Declarations |
+| --- | --- |
+| `BGW.RandomMaps` | `mobileTheta_zero`, `mobileTheta_succ`, `outdegree_eq_rootDegree`, `forgetPoint_ofRaw`, `bdgjs_orientedEquiv_apply`, `unpointedVertexCount_ofRaw`, `orientedVertexCount_ofRaw`, `orientedRootedMapWeight_ofRaw`, `pointedMapWeight_eq_forgetPoint`, `shapeBridgeSignLaw_map_tree`, `mapAdj_iff`, `mapSimpleGraph_adj`, `shiftedLabel_eq`, `shiftedLabel_sub`, `shapeBridgeSignLaw_map_localBridges_apply` |
+| `BGW.RandomMaps.OrientedRootedBipartiteMap` | `ofRaw_surjective`, `inductionOn` |
+| `BGW.RandomMaps.RawOrientedPointedMap` | `forgetPoint_rotation`, `forgetPoint_rootDart` |
+
 ## 1.1.1 — 2026-12-20
 
 Development-Revision: `f469675f530ba424e82300b3384e56a707ab7c5c`

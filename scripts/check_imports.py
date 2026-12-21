@@ -246,6 +246,7 @@ def step5_violations(graph: ImportGraph) -> list[str]:
         "LabelledMobileAuxTurnOrder",
         "LabelledMobileAuxTurns",
         "LabelledMobileAuxWhite",
+        "MapComputation",
     )}
     labelled_mobile_targets = {
         "BGW.Multitype.TwoType.JansonStefansson",
