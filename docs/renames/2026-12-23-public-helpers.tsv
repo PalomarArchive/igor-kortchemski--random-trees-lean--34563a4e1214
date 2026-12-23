@@ -1,0 +1,5 @@
+old full name	new full name	old visibility	new visibility
+_private.BGW.RandomMaps.LabelledMobileAuxBase.0.BGW.RandomMaps.orientedRootedMapSetoid	BGW.RandomMaps.orientedRootedMapSetoid	private	public
+_private.BGW.RandomMaps.LabelledMobileAuxBase.0.BGW.RandomMaps.rawOrientedRootedMapIso_equivalence	BGW.RandomMaps.rawOrientedRootedMapIso_equivalence	private	public
+_private.BGW.RandomMaps.LabelledMobileAuxContour.0.BGW.RandomMaps.mapAdj_irrefl	BGW.RandomMaps.mapAdj_irrefl	private	public
+_private.BGW.RandomMaps.LabelledMobileAuxContour.0.BGW.RandomMaps.mapAdj_symm	BGW.RandomMaps.mapAdj_symm	private	public

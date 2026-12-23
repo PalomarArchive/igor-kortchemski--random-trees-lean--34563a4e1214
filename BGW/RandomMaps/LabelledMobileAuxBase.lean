@@ -639,7 +639,8 @@ def RawOrientedRootedMapIso {m : ℕ} (R S : RawOrientedRootedMap m) : Prop :=
     (_hσ : ∀ d, e (R.rotation.vertex d) = S.rotation.vertex (e d)),
     e R.rootDart = S.rootDart
 
-private theorem rawOrientedRootedMapIso_equivalence (m : ℕ) :
+/-- Isomorphism of raw oriented rooted maps is an equivalence relation. -/
+theorem rawOrientedRootedMapIso_equivalence (m : ℕ) :
     Equivalence (@RawOrientedRootedMapIso m) := by
   refine ⟨?_, ?_, ?_⟩
   · intro R
@@ -662,7 +663,8 @@ private theorem rawOrientedRootedMapIso_equivalence (m : ℕ) :
       simp only [Equiv.trans_apply, hσ, hσ']
     · simp only [Equiv.trans_apply, hr, hr']
 
-private def orientedRootedMapSetoid (m : ℕ) : Setoid (RawOrientedRootedMap m) where
+/-- The raw oriented rooted maps with `m` edges, with isomorphism as the equivalence relation. -/
+def orientedRootedMapSetoid (m : ℕ) : Setoid (RawOrientedRootedMap m) where
   r := RawOrientedRootedMapIso
   iseqv := rawOrientedRootedMapIso_equivalence m
 

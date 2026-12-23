@@ -12,7 +12,7 @@ and alternating two-type trees.
 The repository check audits the proofs for `propext`, `Classical.choice` and `Quot.sound`
 and checks the sources for unfinished proofs.
 
-This is version `1.1.2`, a patch release of the stable interface introduced in `1.0.0`: see
+This is version `1.1.3`, a patch release of the stable interface introduced in `1.0.0`: see
 [Maintenance and releases](#maintenance-and-releases) for what is supported and how it changes.
 
 The [classical-theory coverage index](CLASSICAL_THEORY_COVERAGE.md) maps C1–C39 to
@@ -111,16 +111,16 @@ These are module entry points of one package. Compiled consumer examples are in
 ## Getting the library
 
 The public repository is [random-trees-lean](https://github.com/igor-kortchemski/random-trees-lean).
-Version `1.1.2` (2026-12-21) contains the stable scaling-limit library and later developments
+Version `1.1.3` (2026-12-23) contains the stable scaling-limit library and later developments
 in bridge convergence, tree growth and cutting, branching random walks, and random planar
-structures. It comes from development revision `f5d520a708e6994e1e1df7e58e5ce4a5f0f94a3d`. Its Lean
+structures. It comes from development revision `654b127e130e6d9808c0b79aa2ea968baf1ae441`. Its Lean
 code is that revision's; comments and documentation were edited for readers.
 The [changelog](CHANGELOG.md) lists the changes of each release.
 
-Install [Elan](https://github.com/leanprover/elan), then clone and build release `v1.1.2`:
+Install [Elan](https://github.com/leanprover/elan), then clone and build release `v1.1.3`:
 
 ```sh
-git clone --branch v1.1.2 https://github.com/igor-kortchemski/random-trees-lean.git
+git clone --branch v1.1.3 https://github.com/igor-kortchemski/random-trees-lean.git
 cd random-trees-lean
 lake exe cache get
 lake build
@@ -142,7 +142,7 @@ path = "../random-trees-lean"
 [[require]]
 name = "bgw"
 git = "https://github.com/igor-kortchemski/random-trees-lean.git"
-rev = "v1.1.2"
+rev = "v1.1.3"
 ```
 
 With either form, Lake resolves Mathlib at this library's pinned revision. The two vendored extractions are
@@ -486,7 +486,7 @@ same Lean and Mathlib versions as the library.
   [GitHub issues](https://github.com/igor-kortchemski/random-trees-lean/issues).
 - **Citation:** Cite the library using [CITATION.cff](CITATION.cff) and include the commit or
   release you used.
-- **Versions:** releases are tagged commits; this is `1.1.2`. See [CHANGELOG.md](CHANGELOG.md) for
+- **Versions:** releases are tagged commits; this is `1.1.3`. See [CHANGELOG.md](CHANGELOG.md) for
   the changes of each release.
 - **Pins:** Lean and Mathlib are pinned exactly. An upgrade is its own commit that changes
   `lean-toolchain`, `lakefile.toml` and `lake-manifest.json` together and reruns the check.
@@ -507,6 +507,10 @@ same Lean and Mathlib versions as the library.
   (mapped in [`docs/renames/2026-12-20-public-helpers.tsv`](docs/renames/2026-12-20-public-helpers.tsv)).
   From `1.1.2` on, it also contains the nineteen lemmas of `BGW.RandomMaps.MapComputation`
   listed in the changelog.
+  From `1.1.3` on, it also contains the four formerly private helpers of `BGW.RandomMaps` listed in
+  the changelog (mapped in
+  [`docs/renames/2026-12-23-public-helpers.tsv`](docs/renames/2026-12-23-public-helpers.tsv)),
+  imported through `BGW.RandomMaps.LabelledMobile`.
   Compiler-generated names, such as
   `ExposureBoundaryMap.perimeter.match_1` or `rawScoopGH._proof_1`, are not covered. Lean and
   Mathlib upgrades come in minor releases.

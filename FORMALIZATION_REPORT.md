@@ -1,25 +1,25 @@
-# Formalization report — Random Trees 1.1.2
+# Formalization report — Random Trees 1.1.3
 
-Release date **2026-12-21**. Development revision `f5d520a708e6994e1e1df7e58e5ce4a5f0f94a3d`.
+Release date **2026-12-23**. Development revision `654b127e130e6d9808c0b79aa2ea968baf1ae441`.
 
-The development revision of this release was checked on Linux on 2026-12-21 with
+The development revision of this release was checked on Linux on 2026-12-23 with
 `python3 scripts/check.py` (Lean 4.35.0 and the pinned Mathlib). The checker passed: the
 import-graph check, the build of the library and both vendored libraries (2,777 modules), the
-11 test suppliers and 344 consumers with warnings as errors, `docBlame` (0 errors in 43,594
+11 test suppliers and 345 consumers with warnings as errors, `docBlame` (0 errors in 43,594
 declarations), and an audit of 71,661 public, private and generated constants, which use only
 the standard axioms `propext`, `Classical.choice` and `Quot.sound`. This release
 tree has the same Lean sources, tests, vendored libraries, Lake configuration and
 `scripts/check.py` as that revision (compared file by file). To reproduce, run
 `python3 scripts/check.py` on a checkout with the pinned Lean and Mathlib versions.
 
-Version `1.1.2` changes no proof and no statement of a `1.1.1` public declaration: it adds the
-module `BGW.RandomMaps.MapComputation`, with nineteen public computation lemmas for the map
-quotients of `BGW.RandomMaps` (see the [changelog](CHANGELOG.md)). The library's freeze records
-were checked before and after and are unchanged, and the one supplier of the new module that no
-record listed, `BGW.RandomMaps.LabelledMobileAuxBridgeLaw`, now has its own; see
-[docs/renames/2026-12-21-certificate.md](docs/renames/2026-12-21-certificate.md). The differences
-of `1.1.1` are listed in [docs/renames/2026-12-20-certificate.md](docs/renames/2026-12-20-certificate.md),
-and those of `1.1.0` in [docs/renames/2026-12-10-certificate.md](docs/renames/2026-12-10-certificate.md).
+Version `1.1.3` changes no proof and no statement of a `1.1.2` public declaration: it makes four
+helpers of `BGW.RandomMaps` public (see the [changelog](CHANGELOG.md)). Every constant of the
+library was compared with `1.1.2`, and the freeze records of the affected statements were compared
+before and after; see [docs/renames/2026-12-23-certificate.md](docs/renames/2026-12-23-certificate.md).
+The differences of `1.1.2` are listed in
+[docs/renames/2026-12-21-certificate.md](docs/renames/2026-12-21-certificate.md), those of `1.1.1`
+in [docs/renames/2026-12-20-certificate.md](docs/renames/2026-12-20-certificate.md), and those of
+`1.1.0` in [docs/renames/2026-12-10-certificate.md](docs/renames/2026-12-10-certificate.md).
 
 ## Source correspondence and scope
 

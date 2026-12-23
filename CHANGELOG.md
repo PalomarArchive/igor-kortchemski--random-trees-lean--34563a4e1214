@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.3 — 2026-12-23
+
+Development-Revision: `654b127e130e6d9808c0b79aa2ea968baf1ae441`
+
+Patch release. Four helpers of `BGW.RandomMaps` that were `private` are now public, each with a
+docstring. The purpose is the same as in `1.1.0` and `1.1.1`: the public definitions
+`OrientedRootedBipartiteMap` (the type of rooted bipartite planar maps) and `mapSimpleGraph` (the
+graph that gives their distances), whose values use these helpers, can be restated in a Comparator
+Challenge under the names that they have here. No public declaration of `1.1.2` is renamed or
+removed, and none changes its type. The values of `OrientedRootedBipartiteMap`, its `ofRaw` and
+`elim`, and `mapSimpleGraph` change only in that they now use the public names; a Challenge that
+restates them under the old private names must be updated with this version. The Lean and Mathlib
+pins are those of `1.1.2`.
+
+| Module | Declarations (now public, same names) |
+| --- | --- |
+| `BGW.RandomMaps.LabelledMobileAuxBase` | `BGW.RandomMaps.rawOrientedRootedMapIso_equivalence`, `orientedRootedMapSetoid` |
+| `BGW.RandomMaps.LabelledMobileAuxContour` | `BGW.RandomMaps.mapAdj_symm`, `mapAdj_irrefl` |
+
+Import them through the documented module `BGW.RandomMaps.LabelledMobile`.
+[`docs/renames/2026-12-23-public-helpers.tsv`](docs/renames/2026-12-23-public-helpers.tsv) maps
+each old private constant to the new one.
+
 ## 1.1.2 — 2026-12-21
 
 Development-Revision: `f5d520a708e6994e1e1df7e58e5ce4a5f0f94a3d`

@@ -230,13 +230,15 @@ def mapAdj {m : ℕ} (R : BDGJSRotationSystem m)
     (v w : OrbitClass R.vertex) : Prop :=
   ∃ d, orbit R.vertex d = v ∧ orbit R.vertex (R.edge d) = w
 
-private theorem mapAdj_symm {m : ℕ} (R : BDGJSRotationSystem m) :
+/-- Adjacency of vertices in a map is symmetric. -/
+theorem mapAdj_symm {m : ℕ} (R : BDGJSRotationSystem m) :
     Std.Symm (mapAdj R) := by
   constructor
   rintro v w ⟨d, rfl, rfl⟩
   exact ⟨R.edge d, rfl, by rw [R.edge_involutive]⟩
 
-private theorem mapAdj_irrefl {m : ℕ} (R : BDGJSRotationSystem m) :
+/-- No vertex of a map is adjacent to itself: the map is bipartite, so it has no loops. -/
+theorem mapAdj_irrefl {m : ℕ} (R : BDGJSRotationSystem m) :
     Std.Irrefl (mapAdj R) := by
   constructor
   rintro v ⟨d, hv, hvd⟩
